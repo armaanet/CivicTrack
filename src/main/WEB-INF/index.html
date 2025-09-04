@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicTrack - Report Civic Issues</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for custom font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom font class for the header */
+        .font-roboto-slab {
+            font-family: 'Roboto Slab', serif;
+        }
+        /* Custom height for the main content area */
+        .h-main {
+            height: 85vh; /* Adjusted to better fit most mobile screens with the footer */
+        }
+    </style>
+</head>
+<body class="bg-[#F1F8E8]">
+
+    <div id="root" class="flex flex-col min-h-screen">
+
+        <!-- Header Section -->
+        <header class="bg-[#D8EFD3] shadow-md">
+            <h1 class="font-roboto-slab text-4xl text-center text-black py-4">
+                CivicTrack
+            </h1>
+        </header>
+
+        <!-- Main Content Section -->
+        <main class="flex-grow w-full bg-[#F1F8E8] flex flex-col justify-center items-center p-8 space-y-6">
+            <!-- File Complaint Button -->
+            <button class="w-full max-w-sm bg-[#55AD9B] text-white font-bold py-4 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300 ease-in-out text-lg">
+                File A Complaint
+            </button>
+            
+            <!-- See Complaints Button -->
+            <button class="w-full max-w-sm bg-[#95D2B3] text-white font-bold py-4 px-6 rounded-xl shadow-lg transform hover:scale-105 transition-transform duration-300 ease-in-out text-lg">
+                See Complaints
+            </button>
+        </main>
+
+        <!-- Footer Section -->
+        <footer class="w-full bg-white/70 backdrop-blur-sm p-4 shadow-[0_-2px_5px_-1px_rgba(0,0,0,0.1)]">
+            <div class="flex justify-around items-center">
+                <a href="#" class="footer-link text-gray-700 hover:text-[#55AD9B] transition-colors" data-message="Navigating to About Us...">About Us</a>
+                <a href="#" class="footer-link text-gray-700 hover:text-[#55AD9B] transition-colors" data-message="Opening Terms & Conditions...">Terms & Conditions</a>
+                <a href="#" class="footer-link text-gray-700 hover:text-[#55AD9B] transition-colors" data-message="Sharing this app...">Share</a>
+            </div>
+        </footer>
+
+        <!-- Generic Notification Toast -->
+        <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full text-center shadow-xl opacity-0 transition-opacity duration-300">
+            This is a placeholder message.
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript for footer link functionality
+        const footerLinks = document.querySelectorAll('.footer-link');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        footerLinks.forEach(link => {
+            link.addEventListener('click', function(event) {
+                event.preventDefault(); // Prevent default link behavior
+                
+                const message = this.dataset.message;
+                toast.textContent = message;
+                
+                // Show toast
+                toast.classList.remove('opacity-0');
+
+                // Clear any existing timeout
+                if (toastTimeout) {
+                    clearTimeout(toastTimeout);
+                }
+
+                // Hide toast after 3 seconds
+                toastTimeout = setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html>
